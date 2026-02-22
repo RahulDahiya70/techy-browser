@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techy Browser - Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Welcome to Techy Browser</h1>
+            <p>A fast, secure, and professional web browser</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search the web..." id="searchInput">
+                <button onclick="search()">Search</button>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <h3>🚀 Fast Browsing</h3>
+                <p>Experience lightning-fast web browsing with our optimized engine</p>
+            </div>
+            <div class="feature">
+                <h3>🔒 Secure</h3>
+                <p>Advanced security features to keep you safe online</p>
+            </div>
+            <div class="feature">
+                <h3>💼 Professional</h3>
+                <p>Built for professionals with powerful features</p>
+            </div>
+        </div>
+        
+        <div class="auth-buttons">
+            <a href="/login" class="btn btn-primary">Login</a>
+            <a href="/signup" class="btn btn-secondary">Sign Up</a>
+        </div>
+    </div>
+    
+    <script>
+        function search() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+    </script>
+</body>
+</html>

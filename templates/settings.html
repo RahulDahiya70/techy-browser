@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Techy Browser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>Techy Browser</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/settings">Settings</a>
+            <a href="/logout" class="btn btn-logout">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="settings-container">
+        <h2>Settings</h2>
+        
+        <div class="settings-section">
+            <h3>Browser Settings</h3>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" checked> Enable JavaScript
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox" checked> Enable Cookies
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox"> Block Pop-ups
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox"> Enable Dark Mode
+                </label>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Privacy Settings</h3>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox"> Do Not Track
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label>
+                    <input type="checkbox"> Clear History on Exit
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <button class="btn btn-danger">Clear All Data</button>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Account Settings</h3>
+            
+            <div class="setting-item">
+                <button class="btn btn-primary">Change Password</button>
+            </div>
+            
+            <div class="setting-item">
+                <button class="btn btn-primary">Change Email</button>
+            </div>
+            
+            <div class="setting-item">
+                <button class="btn btn-danger">Delete Account</button>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>About</h3>
+            <p>Techy Browser v1.0.0</p>
+            <p>© 2024 Techy Browser</p>
+        </div>
+        
+        <div class="settings-actions">
+            <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

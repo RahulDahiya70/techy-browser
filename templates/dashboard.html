@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Techy Browser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>Techy Browser</h1>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/settings">Settings</a>
+            <a href="/logout" class="btn btn-logout">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <div class="welcome-section">
+            <h2>Welcome back, {{ username }}! 👋</h2>
+            <p>Your personalized browsing experience awaits</p>
+        </div>
+        
+        <div class="quick-links">
+            <h3>Quick Links</h3>
+            <div class="links-grid">
+                <a href="https://www.google.com" class="link-card">
+                    <span class="icon">🔍</span>
+                    <span>Google</span>
+                </a>
+                <a href="https://www.youtube.com" class="link-card">
+                    <span class="icon">📺</span>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://www.github.com" class="link-card">
+                    <span class="icon">💻</span>
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.twitter.com" class="link-card">
+                    <span class="icon">🐦</span>
+                    <span>Twitter</span>
+                </a>
+                <a href="https://www.linkedin.com" class="link-card">
+                    <span class="icon">💼</span>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://www.reddit.com" class="link-card">
+                    <span class="icon">📱</span>
+                    <span>Reddit</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="stats-section">
+            <h3>Browser Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>0</h4>
+                    <p>Bookmarks</p>
+                </div>
+                <div class="stat-card">
+                    <h4>0</h4>
+                    <p>Pages Visited</p>
+                </div>
+                <div class="stat-card">
+                    <h4>0</h4>
+                    <p>Downloads</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <h3>Quick Search</h3>
+            <div class="search-box-large">
+                <input type="text" placeholder="Search the web..." id="searchInput">
+                <button onclick="search()">Search</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function search() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                window.location.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+            }
+        }
+        
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+    </script>
+</body>
+</html>
